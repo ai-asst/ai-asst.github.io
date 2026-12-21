@@ -102,6 +102,7 @@ input[type=tel]{direction:ltr;text-align:right}
 .send{width:100%;border:0;font:inherit;font-weight:700;font-size:18px;color:var(--g9);background:linear-gradient(180deg,var(--gold2),var(--gold));min-height:58px;border-radius:16px;cursor:pointer;box-shadow:0 8px 20px rgba(201,165,74,.35)}
 .send[disabled]{opacity:.7;cursor:wait}
 .privacy{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.wait{display:none;text-align:center;font-weight:600;color:var(--g7);background:#eef3ef;border-radius:12px;padding:10px;margin-top:10px}.wait.on{display:block}
 .alert{display:none;background:#fdecea;color:var(--err);border:1px solid #f3c1bc;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
 .alert.on{display:block}
 
@@ -249,6 +250,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
 
         <div class="alert" id="alert" role="alert"></div>
         <button type="submit" class="send" id="send">أرسل إجاباتي</button>
+        <p class="wait" id="wait" role="status">جاري إرسال إجاباتك، ممكن ياخذ لين دقيقة… لا تسكّر الصفحة ⏳</p>
         <p class="privacy">إجاباتك توصلنا نحن فقط، ونستخدمها لتجهيز مساعدك بس.</p>
       </form>
 
@@ -433,8 +435,10 @@ form.addEventListener("submit", async e=>{
     return;
   }
   btn.disabled = true; btn.textContent = "جاري الإرسال…";
+  const wait = $("wait"); wait.classList.add("on"); let sec = 0;
+  const tick = setInterval(()=>{ sec++; wait.textContent = "جاري إرسال إجاباتك، ممكن ياخذ لين دقيقة… لا تسكّر الصفحة ⏳ (" + sec.toLocaleString("ar-EG") + " ث)"; }, 1000);
   try{
-    const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 25000);
+    const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 150000);
     const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload()), signal:ctl.signal});
     clearTimeout(to);
     const j = await r.json().catch(()=>({}));
@@ -451,6 +455,7 @@ form.addEventListener("submit", async e=>{
     alertBox.classList.add("on");
     alertBox.scrollIntoView({block:"center"});
   }finally{
+    clearInterval(tick); wait.classList.remove("on");
     btn.disabled = false; btn.textContent = "أرسل إجاباتي";
   }
 });
