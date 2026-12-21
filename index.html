@@ -439,7 +439,8 @@ form.addEventListener("submit", async e=>{
   const tick = setInterval(()=>{ sec++; wait.textContent = "جاري إرسال إجاباتك، ممكن ياخذ لين دقيقة… لا تسكّر الصفحة ⏳ (" + sec.toLocaleString("ar-EG") + " ث)"; }, 1000);
   try{
     const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 150000);
-    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload()), signal:ctl.signal});
+    const fd = new FormData(); for (const [k,v] of Object.entries(payload())) fd.append(k, v);
+    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Accept":"application/json"}, body:fd, signal:ctl.signal});
     clearTimeout(to);
     const j = await r.json().catch(()=>({}));
     if(!r.ok || !(j.success===true || j.success==="true")) throw new Error(j.message||("HTTP "+r.status));
