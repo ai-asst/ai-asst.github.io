@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعدك الذكي الشخصي</title>
+<meta name="description" content="نجهز لك مساعد ذكاء اصطناعي شخصي على البرنامج اللي تختاره، مضبوط على أسلوبك وأوقاتك ومهامك المتكررة. عبّ النموذج من تلفونك في دقائق.">
+<meta property="og:title" content="مساعدك الذكي الشخصي — جاهز على مقاسك">
+<meta property="og:description" content="عبّ النموذج من تلفونك، ونجهز لك مساعد ذكي يذكّرك ويرتب يومك.">
+<meta name="theme-color" content="#0d3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g9:#082a20;--g8:#0d3b2e;--g7:#134b3a;--g6:#1d5e4a;
+  --gold:#c9a54a;--gold2:#e4c77a;--cream:#f7f3e8;--paper:#fffdf7;
+  --ink:#16231e;--mute:#5d6b65;--line:#e3dcc7;--err:#b3261e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+/* ---------- poster ---------- */
+.hero{background:radial-gradient(120% 70% at 85% 0%,#1d5e4a 0%,var(--g8) 45%,var(--g9) 100%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -30% -60px -30%;height:120px;background:var(--cream);border-radius:50% 50% 0 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold2);font-weight:600;font-size:15px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;font-style:normal;color:var(--g9);font-weight:800}
+.hero h1{font-size:clamp(28px,8vw,44px);margin:22px 0 12px;color:#fff}
+.hero h1 b{color:var(--gold2);font-weight:800}
+.lead{font-size:17px;color:#d9e6df;max-width:34em}
+.phone{margin:26px auto 6px;width:min(300px,86%);background:#0a231b;border:2px solid #2b6b56;border-radius:30px;padding:16px 12px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 0 0 6px #0f3127;position:relative;z-index:1}
+.phone .bar{width:70px;height:6px;border-radius:6px;background:#1f4d3f;margin:0 auto 12px}
+.phone .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold2);margin-bottom:10px;padding-inline:4px}
+.phone .who span{width:22px;height:22px;border-radius:50%;background:var(--gold);display:inline-block}
+.bub{background:#163f33;color:#eef5f1;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:14px;line-height:1.55;margin:0 0 8px 18px;animation:pop .5s both}
+.bub.me{background:var(--gold);color:var(--g9);border-radius:16px 16px 4px 16px;margin:0 18px 8px 0}
+.bub:nth-child(4){animation-delay:.4s}.bub:nth-child(5){animation-delay:.9s}.bub:nth-child(6){animation-delay:1.4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}}
+
+.cards{display:grid;gap:14px;margin-top:-6px;position:relative;z-index:2}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.card h2{font-size:19px;color:var(--g8);display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g8);color:var(--gold2);display:grid;place-items:center;font-size:15px}
+.card ul{margin:6px 0 0;padding:0 20px 0 0}
+.card li{margin:3px 0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps li{position:relative;padding-right:30px;margin:10px 0!important}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;right:0;top:2px;width:22px;height:22px;border-radius:6px;background:var(--gold);color:var(--g9);font-size:13px;font-weight:700;display:grid;place-items:center}
+.note{font-size:14px;color:var(--mute);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0 6px;background:var(--g8);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;min-height:54px;font-size:17px}
+.cta:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- form ---------- */
+.formsec{padding:30px 0 50px}
+.formsec>.wrap>h2{font-size:clamp(24px,6.5vw,32px);color:var(--g8)}
+.formsec>.wrap>p{color:var(--mute);margin:6px 0 18px}
+.prog{position:sticky;top:0;z-index:5;background:var(--cream);padding:10px 0 8px;margin-bottom:6px}
+.prog .t{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.prog .b{height:6px;border-radius:6px;background:#e7e0cc;overflow:hidden;margin-top:4px}
+.prog .b i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--g6));transition:width .3s}
+fieldset{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:18px 16px 8px;margin:0 0 16px}
+legend{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;color:var(--g8);font-size:18px;padding:0 8px}
+.sub{font-size:14px;color:var(--mute);margin:-2px 0 12px}
+.f{margin:0 0 16px}
+.f>label,.f>.lbl{display:block;font-weight:600;margin-bottom:6px}
+.req{color:var(--gold);font-weight:700}
+.opt{color:var(--mute);font-weight:400;font-size:13px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+input[type=text],input[type=tel],input[type=time],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #d8d0b8;border-radius:12px;padding:11px 12px;min-height:48px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--g7) 50%),linear-gradient(135deg,var(--g7) 50%,transparent 50%);background-position:18px 21px,12px 21px;background-size:6px 6px;background-repeat:no-repeat;padding-left:34px}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g6);box-shadow:0 0 0 3px rgba(201,165,74,.35)}
+input[type=tel]{direction:ltr;text-align:right}
+.bad input,.bad select,.bad textarea,.bad .choices{border-color:var(--err)!important}
+.bad .err{display:block}
+.err{display:none;color:var(--err);font-size:13px;margin-top:4px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1.5px solid transparent;border-radius:14px}
+.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:50px;padding:8px 6px;border:1.5px solid #d8d0b8;background:#fff;border-radius:12px;cursor:pointer;font-weight:500;line-height:1.35;font-size:15px}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices label:has(input:checked){background:var(--g8);border-color:var(--g8);color:#fff}
+.choices label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.choices .en{direction:ltr;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600}
+.big label{min-height:60px;font-size:17px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row2 label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:inherit;font-size:13px;border:1px dashed var(--gold);background:#fbf6e7;color:var(--g8);border-radius:20px;padding:6px 11px;min-height:34px;cursor:pointer}
+.task{border-top:4px solid var(--gold)}
+.task legend{display:flex;align-items:center;gap:8px}
+.task legend span{background:var(--gold);color:var(--g9);border-radius:8px;padding:0 9px;font-size:15px}
+.q{counter-increment:q}
+.q>label::before{content:counter(q, arabic-indic) ". ";color:var(--gold)}
+.qs{counter-reset:q}
+.topic{display:inline-block;font-size:12px;font-weight:600;background:#eef3ef;color:var(--g7);border-radius:6px;padding:1px 8px;margin-bottom:4px}
+
+.send{width:100%;border:0;font:inherit;font-weight:700;font-size:18px;color:var(--g9);background:linear-gradient(180deg,var(--gold2),var(--gold));min-height:58px;border-radius:16px;cursor:pointer;box-shadow:0 8px 20px rgba(201,165,74,.35)}
+.send[disabled]{opacity:.7;cursor:wait}
+.privacy{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.alert{display:none;background:#fdecea;color:var(--err);border:1px solid #f3c1bc;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.alert.on{display:block}
+
+.done{display:none;background:var(--g8);color:#fff;border-radius:22px;padding:30px 20px;text-align:center}
+.done.on{display:block}
+.done .tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.done h2{color:#fff;font-size:26px;margin-bottom:8px}
+.done p{color:#d9e6df}
+.done ol{list-style:arabic-indic;text-align:right;margin:16px auto 0;max-width:30em;color:#eef5f1;padding-right:22px}
+.done li{margin:6px 0}
+footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;padding:22px 16px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:50px 0 60px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i>م</i> مساعدك الذكي الشخصي</div>
+    <h1>مساعد ذكي يعرفك،<br><b>ويذكّرك قبل لا تنسى</b></h1>
+    <p class="lead">ما تحتاج تكون خبير تقنية. عبّ نموذج بسيط من تلفونك، ونجهز لك مساعد ذكاء اصطناعي على مقاسك: يتكلم بأسلوبك، يحترم وقت راحتك، ويتابع عنك الأشياء اللي تتكرر كل يوم.</p>
+    <div class="phone" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="who"><span></span> مساعدك</div>
+      <div class="bub">صباح الخير 🌤️ عندك اليوم موعد الساعة ٤:٠٠، وفاتورة الكهرباء آخر موعد لها بكرة.</div>
+      <div class="bub me">ذكّرني بالفاتورة الساعة ٨ الليل</div>
+      <div class="bub">أبشر ✅ وإذا تبي، أساعدك خطوة بخطوة تربط إيميلك عشان أنبهك على الفواتير أول ما توصل.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap cards" aria-label="عن الخدمة">
+    <article class="card">
+      <h2><span class="n">١</span> شنو اللي ناقصك اليوم؟</h2>
+      <ul>
+        <li>مواعيد وفواتير تتذكرها متأخر.</li>
+        <li>إيميلات ورسائل مهمة تضيع بين الزحمة.</li>
+        <li>وقت يروح في أشياء تتكرر كل أسبوع.</li>
+        <li>سمعت عن الذكاء الاصطناعي، بس ما تدري من وين تبدأ.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2><span class="n">٢</span> شنو نسوي لك؟</h2>
+      <ul>
+        <li>نجهز لك مساعد شخصي على البرنامج اللي تختاره.</li>
+        <li>نضبطه على لغتك، وطول الردود اللي تحبه، ووقت هدوئك.</li>
+        <li>نعلّمه ٣ مهام متكررة يتابعها لك: شنو يراقب، ومتى ينبهك، وشنو ممنوع يسوي.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2><span class="n">٣</span> شنو يصير بعد ما تعبّي؟</h2>
+      <ol class="steps">
+        <li>توصلنا إجاباتك مباشرة، ونجهز إعدادات مساعدك على أساسها.</li>
+        <li>نتواصل معك على الواتساب ونسلّمك مساعدك جاهز مع طريقة تشغيله.</li>
+        <li>من أول يوم، المساعد نفسه ينبهك متى يحتاج ربط إيميلك أو حساباتك، ويمشي معك خطوة بخطوة لين تخلص.</li>
+      </ol>
+    </article>
+  </section>
+  <div class="wrap"><a class="cta" href="#form">ابدأ تعبئة النموذج ↓</a><p class="note" style="text-align:center;border:0">يأخذ تقريباً ١٠ دقائق • من التلفون بسهولة</p></div>
+
+  <section class="formsec" id="form">
+    <div class="wrap">
+      <h2>عرّفنا عليك</h2>
+      <p>جاوب على راحتك، ما في إجابة صح وإجابة غلط. الحقول اللي عليها <span class="req">*</span> مطلوبة.</p>
+
+      <div class="prog" aria-hidden="true"><div class="t"><span>تقدّمك</span><span id="pct">٠٪</span></div><div class="b"><i id="bar"></i></div></div>
+
+      <form id="f" novalidate>
+        <fieldset>
+          <legend>عنك</legend>
+          <div class="f" data-req="radio" data-name="gender">
+            <span class="lbl">الجنس <span class="req">*</span></span>
+            <div class="choices big" role="radiogroup" aria-label="الجنس">
+              <label><input type="radio" name="gender" id="g_m" value="ذكر"> ذكر</label>
+              <label><input type="radio" name="gender" id="g_f" value="أنثى"> أنثى</label>
+            </div>
+            <span class="err">اختر واحد من الخيارين</span>
+          </div>
+          <div class="f" data-req="text">
+            <label for="name">شنو تحب المساعد يناديك؟ <span class="req">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="مثال: أبو خالد، أو اسمك الأول">
+            <span class="err">اكتب الاسم اللي تحب يناديك فيه</span>
+          </div>
+          <div class="f" data-req="tel">
+            <label for="phone">رقم الواتساب عشان نتواصل معك <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+974 5xxx xxxx">
+            <span class="err">اكتب رقم واتساب صحيح</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>طريقة الكلام</legend>
+          <div class="f" data-req="radio" data-name="lang">
+            <span class="lbl">بأي لغة يكلمك المساعد؟ <span class="req">*</span></span>
+            <div class="choices">
+              <label><input type="radio" name="lang" id="l1" value="عربي باللهجة الخليجية"> عربي خليجي</label>
+              <label><input type="radio" name="lang" id="l2" value="عربي فصحى"> عربي فصحى</label>
+              <label><input type="radio" name="lang" id="l3" value="English"> <span class="en">English</span></label>
+              <label><input type="radio" name="lang" id="l4" value="عربي وإنجليزي مع بعض"> عربي وإنجليزي</label>
+            </div>
+            <span class="err">اختر اللغة</span>
+          </div>
+          <div class="f" data-req="radio" data-name="length">
+            <span class="lbl">كيف تحب طول الردود؟ <span class="req">*</span></span>
+            <div class="choices c3">
+              <label><input type="radio" name="length" id="r1" value="قصيرة ومباشرة"> قصيرة<br>ومباشرة</label>
+              <label><input type="radio" name="length" id="r2" value="متوسطة"> متوسطة</label>
+              <label><input type="radio" name="length" id="r3" value="مفصلة مع شرح"> مفصلة<br>مع شرح</label>
+            </div>
+            <span class="err">اختر طول الردود</span>
+          </div>
+          <div class="f" data-req="quiet">
+            <span class="lbl">وقت الهدوء <span class="req">*</span></span>
+            <p class="hint" style="margin:-4px 0 8px">الوقت اللي ما تبي المساعد يزعجك فيه بأي تنبيه (مثل وقت النوم).</p>
+            <div class="row2">
+              <div><label for="q_from">من الساعة</label><input type="time" id="q_from" name="q_from" value="23:00"></div>
+              <div><label for="q_to">إلى الساعة</label><input type="time" id="q_to" name="q_to" value="07:00"></div>
+            </div>
+            <div class="chips"><button type="button" id="q_none">ما أحتاج وقت هدوء</button></div>
+            <span class="err">حدد وقت البداية والنهاية</span>
+          </div>
+          <div class="f" data-req="radio" data-name="app">
+            <span class="lbl">البرنامج المفضل <span class="req">*</span></span>
+            <div class="choices">
+              <label><input type="radio" name="app" id="a1" value="Claude"> <span class="en">Claude</span></label>
+              <label><input type="radio" name="app" id="a2" value="ChatGPT"> <span class="en">ChatGPT</span></label>
+              <label><input type="radio" name="app" id="a3" value="Gemini"> <span class="en">Gemini</span></label>
+              <label><input type="radio" name="app" id="a4" value="Muse"> <span class="en">Muse</span></label>
+            </div>
+            <div class="choices" style="grid-template-columns:1fr;margin-top:8px">
+              <label><input type="radio" name="app" id="a5" value="ما أعرف — ساعدوني أختار"> ما أعرف، ساعدوني أختار</label>
+            </div>
+            <span class="err">اختر برنامج، أو اختر «ساعدوني أختار»</span>
+          </div>
+        </fieldset>
+
+        <div id="tasks"></div>
+
+        <fieldset>
+          <legend>عشان يعرفك صح</legend>
+          <p class="sub">١٠ أسئلة قصيرة. اكتب جملة أو جملتين، وكل ما كانت إجابتك أوضح، كان مساعدك أقرب لك.</p>
+          <div class="qs" id="qs"></div>
+        </fieldset>
+
+        <div class="alert" id="alert" role="alert"></div>
+        <button type="submit" class="send" id="send">أرسل إجاباتي</button>
+        <p class="privacy">إجاباتك توصلنا نحن فقط، ونستخدمها لتجهيز مساعدك بس.</p>
+      </form>
+
+      <div class="done" id="done" role="status" tabindex="-1">
+        <div class="tick"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#082a20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>وصلتنا إجاباتك بنجاح 🎉</h2>
+        <p id="doneName">شكراً لك. بدأنا نجهز مساعدك.</p>
+        <ol>
+          <li>نراجع إجاباتك ونجهز إعدادات مساعدك.</li>
+          <li>نتواصل معك على الواتساب على الرقم اللي كتبته.</li>
+          <li>بعدها المساعد نفسه يمشي معك خطوة بخطوة في أي ربط يحتاجه.</li>
+        </ol>
+        <p style="margin-top:14px;font-size:14px">تقدر تسكّر الصفحة الحين.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>مساعدك الذكي الشخصي • إعداد بسيط للمبتدئين</footer>
+
+<script>
+{
+const ENDPOINT = "https://formsubmit.co/ajax/sjalrumaihi@gmail.com";
+
+const TASK_WHAT = ["الفواتير والمدفوعات اللي عليها موعد","الإيميلات المهمة من شخص معيّن","مواعيد العائلة والمدرسة","مواعيد الشغل والاجتماعات","تجديد الأوراق (البطاقة، الجواز، التأمين)","أخبار مجال شغلي"];
+const TASK_NO = ["لا يرد على أحد بالنيابة عني","لا يدفع أو يشتري شي","لا يحذف أي إيميل أو ملف","لا يرسل لي تنبيه في وقت الهدوء"];
+const WHEN = ["أول ما يصير الشي","مرة في اليوم الصبح","مرة في اليوم المغرب","قبل الموعد بيوم","قبل الموعد بساعة","مرة في الأسبوع"];
+const HOW = ["رسالة داخل البرنامج","إشعار على التلفون","إيميل","ملخص واحد آخر اليوم"];
+
+const QS = [
+ ["الشغل","شنو طبيعة شغلك أو دراستك باختصار؟","مثال: موظف في قطاع حكومي، أو طالبة جامعة"],
+ ["يومك","كيف يمشي يومك العادي؟ متى تصحى، متى تشتغل، ومتى ترتاح؟",""],
+ ["أهدافك","شنو أهم شي تبي تركز عليه في الشهور الجاية؟","مثال: أرتب وقتي، أتعلم مهارة، أهتم بصحتي"],
+ ["أسلوب الكلام","تحب المساعد يكلمك برسمية، ولا بأسلوب ودّي وبسيط؟",""],
+ ["القرارات","لما تحتار في شي، تحب يعطيك جواب واحد واضح، ولا خيارات تختار منها؟",""],
+ ["الناس المهمين","مين الأشخاص اللي مواعيدهم أو طلباتهم تهمك أكثر شي؟","مثال: الوالدة، العيال، المدير"],
+ ["اهتماماتك","شنو هواياتك أو الأشياء اللي تحبها خارج الشغل؟",""],
+ ["عاداتك","في عادة تبي المساعد يساعدك تلتزم فيها؟","مثال: الرياضة، النوم بدري، القراءة، شرب الماي"],
+ ["طريقة الفهم","لما تتعلم شي جديد، شنو أسهل لك: خطوات مرقمة، مثال عملي، ولا شرح قصير؟",""],
+ ["اللي يضايقك","شنو الشي اللي يزعجك في طريقة الكلام أو التنبيهات وتبيه يتجنبه؟","مثال: الكلام الطويل، كثرة الإيموجي، التكرار"]
+];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR = ["١","٢","٣"];
+
+document.getElementById("tasks").innerHTML = [0,1,2].map(i=>`
+<fieldset class="task">
+  <legend><span>المهمة ${AR[i]}</span> شي يتكرر وتبيه يتابعه لك</legend>
+  <div class="f" data-req="text">
+    <label for="t${i}_what">شنو يراقب؟ <span class="req">*</span></label>
+    <textarea id="t${i}_what" name="t${i}_what" rows="2" placeholder="اكتب بكلامك، أو اختر من الأمثلة تحت"></textarea>
+    <div class="chips">${TASK_WHAT.map(t=>`<button type="button" data-fill="t${i}_what">${esc(t)}</button>`).join("")}</div>
+    <span class="err">اكتب شنو تبيه يراقب</span>
+  </div>
+  <div class="f" data-req="text">
+    <label for="t${i}_when">متى ينبهك؟ <span class="req">*</span></label>
+    <select id="t${i}_when" name="t${i}_when"><option value="">اختر…</option>${WHEN.map(w=>`<option>${esc(w)}</option>`).join("")}</select>
+    <span class="err">اختر متى ينبهك</span>
+  </div>
+  <div class="f" data-req="text">
+    <label for="t${i}_no">شنو ممنوع يسوي في هالمهمة؟ <span class="req">*</span></label>
+    <textarea id="t${i}_no" name="t${i}_no" rows="2" placeholder="الحدود اللي ما تبيه يتعداها"></textarea>
+    <div class="chips">${TASK_NO.map(t=>`<button type="button" data-fill="t${i}_no">${esc(t)}</button>`).join("")}</div>
+    <span class="err">اكتب شي واحد على الأقل ممنوع يسويه</span>
+  </div>
+  <div class="f" data-req="text">
+    <label for="t${i}_how">طريقة التنبيه <span class="req">*</span></label>
+    <select id="t${i}_how" name="t${i}_how"><option value="">اختر…</option>${HOW.map(w=>`<option>${esc(w)}</option>`).join("")}</select>
+    <span class="err">اختر طريقة التنبيه</span>
+  </div>
+</fieldset>`).join("");
+
+document.getElementById("qs").innerHTML = QS.map(([t,q,ph],i)=>`
+<div class="f q" data-req="text">
+  <span class="topic">${esc(t)}</span>
+  <label for="q${i}">${esc(q)} <span class="req">*</span></label>
+  <textarea id="q${i}" name="q${i}" rows="2" placeholder="${esc(ph||"اكتب إجابتك هنا")}"></textarea>
+  <span class="err">هذا السؤال يساعدنا نعرفك، جاوب ولو بكلمتين</span>
+</div>`).join("");
+
+const form = document.getElementById("f");
+const $ = id => document.getElementById(id);
+const fields = [...form.querySelectorAll(".f[data-req]")];
+const KEY = "assistant-intake-v1";
+
+/* example chips: add text to the field */
+form.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-fill]");
+  if(!b) return;
+  const ta = $(b.dataset.fill), t = b.textContent.trim();
+  if(!ta.value.includes(t)) ta.value = ta.value.trim() ? ta.value.trim() + "، " + t : t;
+  ta.dispatchEvent(new Event("input",{bubbles:true}));
+});
+let quietOff = false;
+$("q_none").addEventListener("click", ()=>{
+  quietOff = !quietOff;
+  $("q_from").disabled = $("q_to").disabled = quietOff;
+  $("q_none").textContent = quietOff ? "✓ ما أحتاج وقت هدوء (اضغط للتراجع)" : "ما أحتاج وقت هدوء";
+  save(); progress();
+});
+
+function ok(f){
+  const k = f.dataset.req;
+  if(k==="radio") return !!form.querySelector(`input[name="${f.dataset.name}"]:checked`);
+  if(k==="quiet") return quietOff || ($("q_from").value && $("q_to").value);
+  const el = f.querySelector("input,select,textarea");
+  if(k==="tel") return el.value.replace(/\D/g,"").length >= 8;
+  return el.value.trim().length > 0;
+}
+function progress(){
+  const n = fields.filter(ok).length, p = Math.round(n/fields.length*100);
+  $("bar").style.width = p + "%";
+  $("pct").textContent = p.toLocaleString("ar-EG") + "٪";
+}
+function save(){
+  try{
+    const d = {quietOff};
+    form.querySelectorAll("input,select,textarea").forEach(el=>{
+      if(el.type==="radio"){ if(el.checked) d[el.name]=el.value; } else d[el.id]=el.value;
+    });
+    localStorage.setItem(KEY, JSON.stringify(d));
+  }catch(e){}
+}
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY)||"null"); if(!d) return;
+    form.querySelectorAll("input,select,textarea").forEach(el=>{
+      if(el.type==="radio") el.checked = d[el.name]===el.value;
+      else if(d[el.id]!=null) el.value = d[el.id];
+    });
+    if(d.quietOff) $("q_none").click();
+  }catch(e){}
+}
+form.addEventListener("input", e=>{
+  const f = e.target.closest(".f"); if(f && ok(f)) f.classList.remove("bad");
+  save(); progress();
+});
+form.addEventListener("change", e=>{
+  const f = e.target.closest(".f"); if(f && ok(f)) f.classList.remove("bad");
+  save(); progress();
+});
+load(); progress();
+
+const val = n => (form.querySelector(`input[name="${n}"]:checked`)||{}).value || "";
+
+function payload(){
+  const d = {
+    _subject: "طلب مساعد ذكي جديد — " + $("name").value.trim(),
+    _template: "table",
+    _captcha: "false",
+    "الجنس": val("gender"),
+    "الاسم": $("name").value.trim(),
+    "رقم الواتساب": $("phone").value.trim(),
+    "اللغة": val("lang"),
+    "طول الردود": val("length"),
+    "وقت الهدوء": quietOff ? "ما يحتاج وقت هدوء" : `من ${$("q_from").value} إلى ${$("q_to").value}`,
+    "البرنامج المفضل": val("app")
+  };
+  [0,1,2].forEach(i=>{
+    const p = `المهمة ${AR[i]} — `;
+    d[p+"شنو يراقب"] = $(`t${i}_what`).value.trim();
+    d[p+"متى ينبه"] = $(`t${i}_when`).value;
+    d[p+"شنو ممنوع"] = $(`t${i}_no`).value.trim();
+    d[p+"طريقة التنبيه"] = $(`t${i}_how`).value;
+  });
+  QS.forEach(([t,q],i)=>{ d[`س${i+1} (${t}) ${q}`] = $(`q${i}`).value.trim(); });
+  d["وقت الإرسال"] = new Date().toLocaleString("en-GB",{timeZone:"Asia/Qatar"}) + " (توقيت الدوحة)";
+  return d;
+}
+
+const alertBox = $("alert"), btn = $("send");
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  alertBox.classList.remove("on");
+  const bad = fields.filter(f=>!ok(f));
+  fields.forEach(f=>f.classList.toggle("bad", bad.includes(f)));
+  if(bad.length){
+    alertBox.textContent = `باقي ${bad.length.toLocaleString("ar-EG")} ${bad.length>2&&bad.length<11?"حقول":"حقل"} ما تعبّت. علّمناها لك باللون الأحمر.`;
+    alertBox.classList.add("on");
+    bad[0].scrollIntoView({block:"center"});
+    const el = bad[0].querySelector("input,select,textarea"); setTimeout(()=>el&&el.focus({preventScroll:true}),300);
+    return;
+  }
+  btn.disabled = true; btn.textContent = "جاري الإرسال…";
+  try{
+    const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 25000);
+    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload()), signal:ctl.signal});
+    clearTimeout(to);
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok || !(j.success===true || j.success==="true")) throw new Error(j.message||("HTTP "+r.status));
+    const nm = $("name").value.trim();
+    $("doneName").textContent = (val("gender")==="أنثى" ? "شكراً لكِ يا " : "شكراً لك يا ") + nm + ". بدأنا نجهز مساعدك.";
+    try{ localStorage.removeItem(KEY); }catch(_){}
+    form.reset(); form.style.display = "none";
+    document.querySelector(".prog").style.display = "none";
+    const done = $("done"); done.classList.add("on"); done.scrollIntoView({block:"start"}); done.focus({preventScroll:true});
+  }catch(err){
+    console.error(err);
+    alertBox.textContent = "ما قدرنا نرسل الحين، غالباً بسبب الإنترنت. إجاباتك محفوظة في الصفحة، تأكد من الاتصال واضغط «أرسل إجاباتي» مرة ثانية.";
+    alertBox.classList.add("on");
+    alertBox.scrollIntoView({block:"center"});
+  }finally{
+    btn.disabled = false; btn.textContent = "أرسل إجاباتي";
+  }
+});
+}
+</script>
+</body>
+</html>
