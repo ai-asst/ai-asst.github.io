@@ -172,7 +172,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
       <div class="prog" aria-hidden="true"><div class="t"><span>تقدّمك</span><span id="pct">٠٪</span></div><div class="b"><i id="bar"></i></div></div>
 
       <form id="f" novalidate>
-        <input type="hidden" id="subj" name="_subject" value="طلب إعداد مساعد جديد">
+        <input type="hidden" id="akey" name="access_key" value="3056c1aa-4003-44d3-b4d9-d3367db89a6c">
         <fieldset>
           <legend>عنك</legend>
           <div class="f" data-req="radio" data-name="gender">
@@ -275,7 +275,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
 
 <script>
 {
-const ENDPOINT = "https://formsubmit.co/ajax/dd1e7eba4878c45f30e72d2dbfc6745a";
+const ENDPOINT = "https://api.web3forms.com/submit";
 
 const TASK_WHAT = ["الفواتير والمدفوعات اللي عليها موعد","الإيميلات المهمة من شخص معيّن","مواعيد العائلة والمدرسة","مواعيد الشغل والاجتماعات","تجديد الأوراق (البطاقة، الجواز، التأمين)","أخبار مجال شغلي"];
 const TASK_NO = ["لا يرد على أحد بالنيابة عني","لا يدفع أو يشتري شي","لا يحذف أي إيميل أو ملف","لا يرسل لي تنبيه في وقت الهدوء"];
@@ -400,9 +400,6 @@ const val = n => (form.querySelector(`input[name="${n}"]:checked`)||{}).value ||
 
 function payload(){
   const d = {
-    _subject: $("subj").value,
-    _template: "table",
-    _captcha: "false",
     "الاسم": $("name").value.trim(),
     "رقم الواتساب": $("phone").value.trim(),
     "الجنس": val("gender"),
@@ -441,7 +438,12 @@ form.addEventListener("submit", async e=>{
   const tick = setInterval(()=>{ sec++; wait.textContent = "جاري إرسال إجاباتك، ممكن ياخذ لين دقيقة… لا تسكّر الصفحة ⏳ (" + sec.toLocaleString("ar-EG") + " ث)"; }, 1000);
   try{
     const ctl = new AbortController(), to = setTimeout(()=>ctl.abort(), 150000);
-    const fd = new FormData(); for (const [k,v] of Object.entries(payload())) fd.append(k, v);
+    const data = payload();
+    const fd = new FormData();
+    fd.append("access_key", $("akey").value);
+    fd.append("subject", "طلب إعداد مساعد جديد — " + $("name").value.trim());
+    fd.append("from_name", "مساعدك الذكي الشخصي");
+    fd.append("message", Object.entries(data).map(([k,v])=>`${k}: ${v || "—"}`).join("\n"));
     const r = await fetch(ENDPOINT, {method:"POST", headers:{"Accept":"application/json"}, body:fd, signal:ctl.signal});
     clearTimeout(to);
     const j = await r.json().catch(()=>({}));
