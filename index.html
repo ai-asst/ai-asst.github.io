@@ -129,7 +129,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
       <div class="who"><span></span> مساعدك</div>
       <div class="bub">صباح الخير 🌤️ عندك اليوم موعد الساعة ٤:٠٠، وفاتورة الكهرباء آخر موعد لها بكرة.</div>
       <div class="bub me">ذكّرني بالفاتورة الساعة ٨ الليل</div>
-      <div class="bub">أبشر ✅ وإذا تبي، أساعدك خطوة بخطوة تربط إيميلك عشان أنبهك على الفواتير أول ما توصل.</div>
+      <div class="bub">أبشر ✅ تجهز لك التعليمات بعد مراجعة أجوبتك، وأي ربط بالحسابات يتم خطوة بخطوة لاحقاً.</div>
     </div>
   </div>
 </header>
@@ -158,7 +158,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
       <ol class="steps">
         <li>توصلنا إجاباتك مباشرة، ونجهز إعدادات مساعدك على أساسها.</li>
         <li>نتواصل معك على الواتساب ونسلّمك مساعدك جاهز مع طريقة تشغيله.</li>
-        <li>من أول يوم، المساعد نفسه ينبهك متى يحتاج ربط إيميلك أو حساباتك، ويمشي معك خطوة بخطوة لين تخلص.</li>
+        <li>نجهز لك تعليمات مساعدك الشخصي بعد مراجعة أجوبتك، وتوصلك خلال يوم عمل واحد. الخدمة تشمل إعداد الأساس، وأي ربط بالحسابات أو الأدوات يتم خطوة بخطوة لاحقاً.</li>
       </ol>
     </article>
   </section>
@@ -172,6 +172,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
       <div class="prog" aria-hidden="true"><div class="t"><span>تقدّمك</span><span id="pct">٠٪</span></div><div class="b"><i id="bar"></i></div></div>
 
       <form id="f" novalidate>
+        <input type="hidden" id="subj" name="_subject" value="طلب إعداد مساعد جديد">
         <fieldset>
           <legend>عنك</legend>
           <div class="f" data-req="radio" data-name="gender">
@@ -249,6 +250,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
         </fieldset>
 
         <div class="alert" id="alert" role="alert"></div>
+        <p class="privacy">بياناتك تُستخدم فقط لإعداد مساعدك، ولا تُشارك مع أي طرف غير خدمة الإرسال. تقدر تطلب حذفها في أي وقت.</p>
         <button type="submit" class="send" id="send">أرسل إجاباتي</button>
         <p class="wait" id="wait" role="status">جاري إرسال إجاباتك، ممكن ياخذ لين دقيقة… لا تسكّر الصفحة ⏳</p>
         <p class="privacy">إجاباتك توصلنا نحن فقط، ونستخدمها لتجهيز مساعدك بس.</p>
@@ -261,7 +263,7 @@ footer{background:var(--g9);color:#9fb7ad;text-align:center;font-size:13px;paddi
         <ol>
           <li>نراجع إجاباتك ونجهز إعدادات مساعدك.</li>
           <li>نتواصل معك على الواتساب على الرقم اللي كتبته.</li>
-          <li>بعدها المساعد نفسه يمشي معك خطوة بخطوة في أي ربط يحتاجه.</li>
+          <li>وتوصلك التعليمات خلال يوم عمل واحد.</li>
         </ol>
         <p style="margin-top:14px;font-size:14px">تقدر تسكّر الصفحة الحين.</p>
       </div>
@@ -398,12 +400,12 @@ const val = n => (form.querySelector(`input[name="${n}"]:checked`)||{}).value ||
 
 function payload(){
   const d = {
-    _subject: "طلب مساعد ذكي جديد — " + $("name").value.trim(),
+    _subject: $("subj").value,
     _template: "table",
     _captcha: "false",
-    "الجنس": val("gender"),
     "الاسم": $("name").value.trim(),
     "رقم الواتساب": $("phone").value.trim(),
+    "الجنس": val("gender"),
     "اللغة": val("lang"),
     "طول الردود": val("length"),
     "وقت الهدوء": quietOff ? "ما يحتاج وقت هدوء" : `من ${$("q_from").value} إلى ${$("q_to").value}`,
